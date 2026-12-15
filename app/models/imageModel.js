@@ -14,7 +14,6 @@ const schema = {
 		require: true,
 	},
 	meta: {
-		require: false,
 		uploadDate: {
 			type: Number,
 			require: false,
@@ -36,7 +35,6 @@ const schema = {
 			reqire: false,
 		},
 		dimensions: {
-			require: false,
 			width: {
 				type: Number,
 				require: false,

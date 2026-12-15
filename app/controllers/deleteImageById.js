@@ -30,39 +30,31 @@ const deleteImageById = async (req, res) => {
 
 	try {
 		debug("Attempting to delete image...");
-		Image.deleteOne({ _id: req.params.id }, (err, image) => {
-			debug(`queryDeleteImage returned ${JSON.stringify(image)}`);
+		const image = await Image.deleteOne({ _id: req.params.id });
+		debug(`queryDeleteImage returned ${JSON.stringify(image)}`);
 
-			// Check if an item was deleted ✅
-			if (image.deletedCount > 0) {
-				debug(`deleted image ${req.params.id}`);
-				deleteFile(meta.path);
-				return res
-					.status(200)
-					.json({ success: true, error: `deleted ${req.params.id}` });
-			}
+		// Check if an item was deleted ✅
+		if (image.deletedCount > 0) {
+			debug(`deleted image ${req.params.id}`);
+			deleteFile(meta.path);
+			return res
+				.status(200)
+				.json({ success: true, error: `deleted ${req.params.id}` });
+		}
 
-			// Check for error ❌
-			if (err) {
-				debug(`error: ${err}`);
-				return res.status(500).json({
-					success: true,
-					error: `something went very wrong deleting an image D:`,
-				});
-			}
-
-			// Delete ran successfully but didnt find anything ❌
-			if (image.deletedCount == 0) {
-				debug(`image 404: ${req.params.id}`);
-				return res.status(404).json({
-					success: false,
-					error: `failed to delete ${req.params.id}. Most liekly the object didnt exist`,
-				});
-			}
+		// Delete ran successfully but didnt find anything ❌
+		debug(`image 404: ${req.params.id}`);
+		return res.status(404).json({
+			success: false,
+			error: `failed to delete ${req.params.id}. Most liekly the object didnt exist`,
 		});
 	} catch (err) {
-		debug(`ERROR removing image: ${err}`);
-		return err;
+		// Check for error ❌
+		debug(`error: ${err}`);
+		return res.status(500).json({
+			success: true,
+			error: `something went very wrong deleting an image D:`,
+		});
 	}
 };
 

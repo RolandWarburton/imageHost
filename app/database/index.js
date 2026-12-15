@@ -36,14 +36,10 @@ const connectToDB = async (username, password, port, database, auth) => {
  *
  */
 const disconnectFromDB = async () => {
-	return new Promise((resolve, reject) => {
-		db.close((err) => {
-			if (err) reject(err);
-			else resolve("🗄 disconnected from the database");
-		});
-	})
-		.then((success) => {
-			debug(success);
+	return db
+		.close()
+		.then(() => {
+			debug("🗄 disconnected from the database");
 			return true;
 		})
 		.catch((err) => {
